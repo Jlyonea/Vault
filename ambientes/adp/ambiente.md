@@ -24,6 +24,7 @@ depois de confirmar com ele; nunca aplicar mudancas por conta propria.
 - conhecimento/selenium-csharp.md
 - conhecimento/testes.md
 - conhecimento/git.md
+- ambientes/adp/estrutura-robos.md (padrao Instructions/Worksteps com metodos pequenos)
 ## Padrao dos robos ADP
 Preencher de forma generica, sem nomes de clientes, URLs internas ou dados reais. Robo de referencia: `ADPR.MX.SUAPagos`.
 - Estrutura de pastas/projetos (todos os robos seguem):

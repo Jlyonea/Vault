@@ -37,6 +37,7 @@ Manutencao do vault (regras, skills, notas) pode ser feita de qualquer ambiente 
 | HTML / CSS | conhecimento/html-css.md |
 | Testes | conhecimento/testes.md |
 | Git | conhecimento/git.md |
+| Estrutura dos robos ADP | ambientes/adp/estrutura-robos.md |
 
 ## Regras gerais
 1. Siga a arquitetura existente do projeto; leia a estrutura antes de criar arquivos ou camadas.
@@ -60,3 +61,4 @@ Manutencao do vault (regras, skills, notas) pode ser feita de qualquer ambiente 
 19. CRITICAL: memoria do Copilot (recurso "salvar instrucao", que grava no `.github/copilot-instructions.md` do repositorio aberto): use SOMENTE para informacoes especificas daquele repositorio (ex.: estrutura, metodos, padroes do projeto). Regras gerais do usuario (comportamento do agente, ambientes, hooks, estilo valido para todos os projetos) NUNCA vao para a memoria; grave direto no vault (`AGENTS.md` ou nota do tema).
    Certo: "Em `ColumnValidationHelpers` os metodos de data sao X, Y, Z" -> memoria do repositorio.
    Errado: "Sempre perguntar o ambiente no inicio do chat" -> memoria do repositorio (deveria ir para o `AGENTS.md`).
+20. Responda SEMPRE em portugues no chat (codigo, nomes e comentarios de codigo continuam em ingles, regra 3).

@@ -9,3 +9,4 @@
 - conhecimento/html-css.md - HTML/CSS: seguir estilos e classes existentes do projeto.
 - conhecimento/testes.md - Testes: framework e nome de teste conforme o ambiente (ADP) ou o projeto (Pessoal).
 - conhecimento/git.md - Conventional Commits, branch feature/, sem commit/push sem pedido.
+- ambientes/adp/estrutura-robos.md - Robos ADP: Instructions so orquestra; switch com metodos pequenos; logica em Worksteps/<Contexto>Operations.
