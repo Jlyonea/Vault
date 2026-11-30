@@ -1,5 +1,5 @@
 # Projeto: DayFragancias
-verificado em: 2026-11-04
+verificado em: 2026-11-30
 ## Resumo
 - Objetivo: site catalogo para vendedora autonoma de perfumes (vitrine com design caprichado + CRUD administrativo de perfumes).
 - Repositorio: C:/Users/automatep/source/repos/DayFragancias (branch protegida: main)
@@ -8,7 +8,7 @@ verificado em: 2026-11-04
 - Banco de dados: SQL Server com Entity Framework Core Code First.
 ## Arquitetura
 - Padrao: projeto unico, dividido em camadas por pastas (MVC, Application, Services, Domain, repositorio).
-- Estrutura de pastas: a definir em detalhe (em discussao).
+- Estrutura de pastas: Domain/Entities, Application/Interfaces, Application/Dtos, Services, Infrastructure (Data, Repositories, Migrations, ImageStorage), Areas/Admin, Controllers/Models/Views (vitrine).
 ## Testes
 - Framework: NUnit.
 - Convencao de nomes: a definir.
@@ -28,3 +28,14 @@ verificado em: 2026-11-04
 | 2026-11-28 | Vitrine inicial com dados mock em lista fixa no CatalogController (ViewModels em Models), temporario ate o banco | Escolha do usuario. |
 | 2026-11-28 | Rotas: CatalogController (Male/Female) + HomeController (Contact); raiz (/) e landing com escolha Masc/Fem | Escolha do usuario. |
 | 2026-11-28 | Imagens mock: SVGs locais em wwwroot/images/perfumes | Escolha do usuario. |
+| 2026-11-30 | Fotos por produto: frasco (obrigatoria) + caixa (opcional); JPG/PNG/WEBP ate 5 MB cada | Escolha do usuario. |
+| 2026-11-30 | Primeiro admin criado na inicializacao a partir de user-secrets Admin:Email/Admin:Password | Escolha do usuario. |
+| 2026-11-30 | dotnet-ef como ferramenta local do repo; migrations aplicadas automaticamente na inicializacao em todos os ambientes | Escolha do usuario. |
+| 2026-11-30 | Ocasioes como entidade Occasion + tabela de ligacao; familia olfativa, concentracao e fixacao como texto | Escolha do usuario. |
+| 2026-11-30 | Mocks mantidos como fallback quando o banco estiver vazio | Escolha do usuario. |
+| 2026-11-30 | Formulario admin com um campo por atributo (notas/ocasioes separadas por virgula, reaproveitando existentes pelo nome) | Escolha do usuario. |
+| 2026-11-30 | Card mostra frasco e troca suave para caixa no hover; modal com miniaturas | Escolha do usuario. |
+| 2026-11-30 | Hover dos cards so com transform/opacity (sombra em pseudo-elemento, sem filter animado) | Fluidez em maquinas fracas (VM). |
+| 2026-11-30 | Carrinho no localStorage do navegador, painel lateral (offcanvas) aberto por icone no header | Escolha do usuario. |
+| 2026-11-30 | Envio do carrinho via wa.me com mensagem "Ola, tenho interesse nestes produtos:" + linhas "2x Nome - R$ X" + total; numero em appsettings WhatsApp:PhoneNumber | Escolha do usuario. |
+| 2026-11-30 | Home: fundo em degrade suave dourado/rosa + vitrine compacta 'Em destaque' acima da escolha de genero (2 masculinos a esquerda, 2 femininos a direita, botao + de carrinho), para manter o foco na escolha de genero | Escolha do usuario. |
