@@ -27,7 +27,7 @@ verificado em: 2026-11-30
 | 2026-11-30 | Links do Genius/Letras.mus.br nao verificados automaticamente (os sites retornam 403 para scripts); o usuario confere no navegador | Limitacao tecnica. |
 | 2026-11-30 | Futuro: seletor de idioma com mais de 2 linguas (nao implementado) | Plano do usuario. |
 | 2026-11-30 | Interpretacao em painel flutuante nao modal, arrastavel e redimensionavel (song.js); no mobile fica preso na parte de baixo da tela; fecha com Esc | Pedido do usuario: ver a letra e a interpretacao ao mesmo tempo. |
-nao sao escritas pelo agente: no trecho em destaque, os campos original/translation ficam vazios para o usuario preencher; explicacao e interpretacao escritas com palavras proprias.
+| 2026-11-30 | Letras e traducoes nao sao escritas pelo agente: no trecho em destaque, os campos original/translation ficam vazios para o usuario preencher; explicacao e interpretacao escritas com palavras proprias. | Sem permissao para publicar letras; escolha do usuario. |
 | 2026-11-30 | Pagina Privacy do template removida | Escolha do usuario. |
 | 2026-11-30 | Em Razor, nunca nomear variavel de loop como `section` (`@section.X` vira a diretiva @section e quebra o build) | Licao aprendida. |
 | 2026-11-30 | A ferramenta de substituicao truncou um atributo ([ResponseCache(...)]) ao remover codigo vizinho; conferir o arquivo no disco e rodar dotnet build apos cada edicao | Licao aprendida. |
