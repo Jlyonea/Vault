@@ -39,3 +39,14 @@ verificado em: 2026-11-30
 | 2026-11-30 | Carrinho no localStorage do navegador, painel lateral (offcanvas) aberto por icone no header | Escolha do usuario. |
 | 2026-11-30 | Envio do carrinho via wa.me com mensagem "Ola, tenho interesse nestes produtos:" + linhas "2x Nome - R$ X" + total; numero em appsettings WhatsApp:PhoneNumber | Escolha do usuario. |
 | 2026-11-30 | Home: fundo em degrade suave dourado/rosa + vitrine compacta 'Em destaque' acima da escolha de genero (2 masculinos a esquerda, 2 femininos a direita, botao + de carrinho), para manter o foco na escolha de genero | Escolha do usuario. |
+| 2026-11-30 | Catalogo em Data/perfumes.json (fora do wwwroot) lido por IPerfumeCatalog/JsonPerfumeCatalog com recarga automatica ao salvar; sem CRUD por login por enquanto, produtos atualizados manualmente a partir de planilhas enviadas pelo usuario | Escolha do usuario. |
+| 2026-11-30 | Tamanhos/decants por produto (rotulo, preco, estoque); estoque por tamanho, "ultimas unidades" quando <= 3; carrinho limita quantidade ao estoque | Escolha do usuario. |
+| 2026-11-30 | Campo Marca no card e nos detalhes; busca no topo do catalogo + filtros marca/familia/disponiveis/favoritos + ordenacao | Escolha do usuario. |
+| 2026-11-30 | Favoritos no localStorage (dayfragancias-favorites), coracao no card + filtro Favoritos | Escolha do usuario. |
+| 2026-11-30 | "Voce tambem pode gostar": 4 similares do mesmo genero por familia (x3), notas (x1) e marca (x1), disponiveis primeiro | Decisao tecnica. |
+| 2026-11-30 | Mensagem do WhatsApp numerada com marca, tamanho, quantidade, subtotal e total; botao flutuante do WhatsApp escondido com carrinho/modal abertos | Escolha do usuario. |
+| 2026-11-30 | Markup novo sempre junto com o CSS correspondente (SVG sem estilo ocupa a largura toda e quebra o layout) | Licao aprendida. |
+| 2026-11-30 | Footer fixo no rodape (body flex + .site-main flex-grow); pagina Contato com fundo da Home (theme-landing) + vitrine "Em destaque" via partial _FeaturedPerfumes reaproveitada pela Home | Escolha do usuario. |
+| 2026-11-30 | Contato reestilizado: painel em 2 colunas (apresentacao escura com CTA do WhatsApp + lista de canais clicaveis), atalhos para os catalogos; destaques removidos do Contato (ficam so na Home). Canais lidos de appsettings (WhatsApp:PhoneNumber, Contact:Instagram, Contact:Email) via ContactViewModel | Decisao tecnica a pedido do usuario: pagina de contato focada em conversao. |
+| 2026-11-30 | Footer em 3 colunas (marca + frase + icones WhatsApp/Instagram/E-mail; Colecoes; Atendimento) + barra inferior com copyright (ano automatico) e credito LinkedIn; canais lidos de appsettings no _Layout | Escolha do usuario. |
+| 2026-11-30 | Edicoes em linhas muito longas (paths de SVG) feitas por PowerShell [IO.File] e conferidas no disco: a ferramenta de substituicao truncou essas linhas | Licao aprendida. |
