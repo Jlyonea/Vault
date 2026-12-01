@@ -1,8 +1,8 @@
-# Projeto: DayFragancias
+# Projeto: DayFragrancias
 verificado em: 2026-11-30
 ## Resumo
 - Objetivo: site catalogo para vendedora autonoma de perfumes (vitrine com design caprichado + CRUD administrativo de perfumes).
-- Repositorio: C:/Users/automatep/source/repos/DayFragancias (branch protegida: main)
+- Repositorio: C:/Users/automatep/source/repos/DayFragrancias (branch protegida: main)
 ## Stack
 - Linguagens/frameworks: C# .NET 10 LTS, ASP.NET Core MVC (Razor), HTML, CSS, JavaScript puro, Bootstrap + CSS customizado. Sem React.
 - Banco de dados: SQL Server com Entity Framework Core Code First.
@@ -42,7 +42,7 @@ verificado em: 2026-11-30
 | 2026-11-30 | Catalogo em Data/perfumes.json (fora do wwwroot) lido por IPerfumeCatalog/JsonPerfumeCatalog com recarga automatica ao salvar; sem CRUD por login por enquanto, produtos atualizados manualmente a partir de planilhas enviadas pelo usuario | Escolha do usuario. |
 | 2026-11-30 | Tamanhos/decants por produto (rotulo, preco, estoque); estoque por tamanho, "ultimas unidades" quando <= 3; carrinho limita quantidade ao estoque | Escolha do usuario. |
 | 2026-11-30 | Campo Marca no card e nos detalhes; busca no topo do catalogo + filtros marca/familia/disponiveis/favoritos + ordenacao | Escolha do usuario. |
-| 2026-11-30 | Favoritos no localStorage (dayfragancias-favorites), coracao no card + filtro Favoritos | Escolha do usuario. |
+| 2026-11-30 | Favoritos no localStorage (dayfragrancias-favorites), coracao no card + filtro Favoritos | Escolha do usuario. |
 | 2026-11-30 | "Voce tambem pode gostar": 4 similares do mesmo genero por familia (x3), notas (x1) e marca (x1), disponiveis primeiro | Decisao tecnica. |
 | 2026-11-30 | Mensagem do WhatsApp numerada com marca, tamanho, quantidade, subtotal e total; botao flutuante do WhatsApp escondido com carrinho/modal abertos | Escolha do usuario. |
 | 2026-11-30 | Markup novo sempre junto com o CSS correspondente (SVG sem estilo ocupa a largura toda e quebra o layout) | Licao aprendida. |
@@ -56,3 +56,6 @@ verificado em: 2026-11-30
 - Cards Masculino/Feminino da home no desktop: altura mínima de 420px para 250px, padding menor, grid limitado a 1080px e centralizado. Visual moderno com anel decorativo (::before) que cresce no hover e CTA em pílula translúcida (blur) que fica branca no hover. Título e intro menores para reduzir o scroll. Regras do mobile mantidas.
 - Grid do catálogo no celular: row-cols-2 (2 produtos por linha) abaixo de 576px, com gutter g-3 (0.75rem). O conteúdo do card fica compacto em @media (max-width:575.98px): imagem 1:1, fontes menores, nome com no máximo 2 linhas, botão menor, sem translateY no hover. Coração e badge de estoque foram reduzidos com o escopo .catalog-grid, para não afetar o botão grande do modal.
 - Carrinho no mobile (<=767.98px): ao adicionar um item o offcanvas NÃO abre. Só o badge do ícone do carrinho no header é atualizado, com a animação is-bumped. Implementado com window.matchMedia em openPanelForButton (cart.js). O painel abre apenas pelo botão do carrinho. No desktop continua abrindo automaticamente.
+- PendÃªncia conhecida: o projeto de testes nunca fez restore, porque NUnit e Microsoft.NET.Test.Sdk nÃ£o estÃ£o no cache e o nuget.org estÃ¡ bloqueado por SSL. NÃ£o tem relaÃ§Ã£o com a renomeaÃ§Ã£o.
+- Renomeação: o projeto foi criado com o nome errado 'DayFragancias'. Corrigido para DayFragrancias no código (namespaces, .sln, .csproj, pastas src/DayFragrancias e tests/DayFragrancias.Tests, bundle DayFragrancias.styles.css, chaves de localStorage, repositório GitHub e pasta local) e para DayFragrâncias nos textos visíveis (title, logo do header e do footer, copyright, saudações do WhatsApp). Contato: contato@dayfragrancias.com e @dayfragrancias. As chaves antigas dayfragancias-cart e dayfragancias-favorites são migradas uma única vez (migrateLegacyKey em cart.js e catalog.js).
+- Pendência conhecida: o projeto de testes nunca fez restore, porque NUnit e Microsoft.NET.Test.Sdk não estão no cache e o nuget.org está bloqueado por SSL. Não tem relação com a renomeação.

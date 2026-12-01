@@ -7,7 +7,7 @@ verificado em: 2026-11-30
 - Linguagens/frameworks: C# .NET 10, ASP.NET Core MVC (Razor), HTML, CSS, JavaScript puro, Bootstrap + CSS customizado proprio. Sem React.
 - Banco de dados: nenhum por enquanto (dados hardcoded em Data/songs.json).
 ## Arquitetura
-- Padrao: mesma estrutura do DayFragancias (projeto unico com camadas em pastas), sem trazer o visual dele.
+- Padrao: mesma estrutura do DayFragrancias (projeto unico com camadas em pastas), sem trazer o visual dele.
 - Estrutura de pastas: SongStudy.sln na raiz (pasta de solucao src); src/SongStudy com Application/Interfaces (ISongCatalog), Infrastructure/Catalog (JsonSongCatalog), Data/songs.json, Controllers (Home, Songs), Models (ViewModels), Views, wwwroot (css/site.css, js/song.js).
 ## Testes
 - Framework: nenhum por enquanto (decisao do usuario).
@@ -15,8 +15,8 @@ verificado em: 2026-11-30
 ## Decisoes
 | Data | Decisao | Motivo |
 |---|---|---|
-| 2026-11-30 | Estrutura igual ao DayFragancias, visual proprio | Escolha do usuario. |
-| 2026-11-30 | .NET 10, MVC, solucao .sln com pasta src | Mesmo padrao do DayFragancias. |
+| 2026-11-30 | Estrutura igual ao DayFragrancias, visual proprio | Escolha do usuario. |
+| 2026-11-30 | .NET 10, MVC, solucao .sln com pasta src | Mesmo padrao do DayFragrancias. |
 | 2026-11-30 | Musicas hardcoded em Data/songs.json lidas por ISongCatalog/JsonSongCatalog com recarga automatica ao salvar | Escolha do usuario ("hardcoded, json ou como achar melhor"). |
 | 2026-11-30 | Bootstrap + CSS customizado proprio (paleta tinta/verde-azulado/papel, serifa nas letras) | Escolha do usuario. |
 | 2026-11-30 | Sem projeto de testes por enquanto | Escolha do usuario. |
