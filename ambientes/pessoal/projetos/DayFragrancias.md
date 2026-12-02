@@ -59,3 +59,60 @@ verificado em: 2026-11-30
 - PendÃªncia conhecida: o projeto de testes nunca fez restore, porque NUnit e Microsoft.NET.Test.Sdk nÃ£o estÃ£o no cache e o nuget.org estÃ¡ bloqueado por SSL. NÃ£o tem relaÃ§Ã£o com a renomeaÃ§Ã£o.
 - Renomeação: o projeto foi criado com o nome errado 'DayFragancias'. Corrigido para DayFragrancias no código (namespaces, .sln, .csproj, pastas src/DayFragrancias e tests/DayFragrancias.Tests, bundle DayFragrancias.styles.css, chaves de localStorage, repositório GitHub e pasta local) e para DayFragrâncias nos textos visíveis (title, logo do header e do footer, copyright, saudações do WhatsApp). Contato: contato@dayfragrancias.com e @dayfragrancias. As chaves antigas dayfragancias-cart e dayfragancias-favorites são migradas uma única vez (migrateLegacyKey em cart.js e catalog.js).
 - Pendência conhecida: o projeto de testes nunca fez restore, porque NUnit e Microsoft.NET.Test.Sdk não estão no cache e o nuget.org está bloqueado por SSL. Não tem relação com a renomeação.
+
+## Versao vendedor (branch CatalogVersion, 2026-12-01)
+- Loja inteira movida para /store (rota convencional store/{controller=Home}/{action=Index}/{id?}); raiz (/) passa a ser o hub do vendedor (SellerController com rotas por atributo: /, /male, /female, /login, /logout). Escolha do usuario.
+- Hub do vendedor sem vendas (sem carrinho/WhatsApp), layout proprio _SellerLayout (noindex), separado em Masculino/Feminino, modal central com tabela Tamanho/Preco/Estoque, notas, ocasioes e alternativas parecidas. Escolha do usuario.
+- Acesso por PIN: Cookie Authentication (cookie DayFragrancias.Seller, 30 dias deslizante) + rate limit 5 tentativas/min por IP; PIN em Seller:Pin (user-secrets no dev, variavel de ambiente Seller__Pin em producao), comparado por hash SHA256 em tempo constante. Escolha do usuario.
+- Foco em tablet 2112x1320 em retrato (uso em pe): seller.css com media query (orientation: portrait) and (min-width: 600px) and (max-width: 1199.98px) escopada em body.seller-app: toolbar fixa, filtros sempre abertos em 3 colunas, grade de 3 colunas, alvos de toque maiores, modal em 1 coluna. lg e mobile seguem os estilos da loja. Decisao tecnica.
+- Detalhes extras dos produtos para o vendedor: pendente, o usuario vai enviar depois.
+- Filtros do catalogo centralizados na partial Views/Shared/_CatalogToolbar.cshtml (loja e vendedor). Marca, familia e ocasiao com selecao multipla (dropdown details/summary com checkboxes). Checkbox "Filtro composto" (desligado por padrao): ligado = OU entre todas as caracteristicas escolhidas; desligado = E entre todas, exceto marcas, que sao sempre OU entre si. Ocasioes no item via data-occasions separado por |. Escolha do usuario (2026-12-01).
+
+## 2026-12-01 - Tablet retrato sem scroll lateral
+- Media query do tablet no seller.css: portrait, 600 a 1439.98px (cobre 660/880/1320 conforme o DPR). Em 1000px+ o html do seller sobe para 20px (tudo escala em rem); container fluido.
+- Filtros do tablet: 3.75rem de altura, fonte 1.2rem.
+- Causa do scroll lateral: header do vendedor estourava em ~660px; agora o header quebra linha.
+- Guarda global: html/body overflow-x clip (hidden de fallback) no storefront.css. Dropdown de filtro abre para a esquerda (is-align-end) se passar da borda.
+
+## 2026-12-01 - Filtros recolhiveis e escala de texto
+- Ordem dos filtros: marca, familia, ocasiao, ordenacao, favoritos, e por ultimo os checkboxes (Filtro composto, So disponiveis).
+- Botao 'Filtros' recolhe a secao em todos os tamanhos. Padrao: aberta (fechada no mobile <768px); a escolha fica em localStorage 'dayfragrancias-filters-open'.
+- Texto: variavel --sf-text-scale (1.0625) em site.css multiplica o font-size do html; titulos (catalog/landing/contact/detail/login) dividem pela escala para manter o tamanho. Logo .site-brand 1.5rem -> 1.75rem. Vale para loja e vendedor.
+
+## 2026-12-01 - Detalhes do produto, notas e troca de genero
+- Detalhe do perfume: ficha (_PerfumeFacts) com genero, categoria, concentracao, projecao, fixacao, melhor momento e melhor epoca; campos projection/seasons/timesOfDay no perfumes.json (valores preenchidos por mim, revisar).
+- Notas (_PerfumeNotes): camadas Entrada (saida/topo) / Coracao (corpo) / Fundo (base) com tempo; azulejos com icone SVG (images/notes/notes.svg) + familia; container query para preencher a largura.
+- Foto real opcional: wwwroot/images/notes/{slug}.jpg|png|webp (ex.: uva.jpg) substitui o SVG; requer reiniciar (cache).
+- Botao flutuante Masculino/Feminino (_GenderSwitch) no vendedor e na loja, aparece apos o titulo sair da tela.
+- Admin atualizado com os novos campos, mas continua sem ligacao (sem DbContext/rotas).
+
+## 2026-12-01 - Ocasioes em destaque
+- Camada de topo voltou a se chamar 'Saida' (alias 'Notas de topo ou cabeca').
+- Ocasioes recomendadas viraram partial _PerfumeOccasions: painel destacado logo apos a ficha, cartoes com icone por ocasiao (ui-occ-* no notes.svg, mapa em PerfumeProfile.GetOccasionIcon).
+- Ocasioes nao podem conter epoca (Primavera/Verao/Outono/Inverno) nem momento (Dia/Noite): removidas do perfumes.json e filtradas no JsonPerfumeCatalog (PerfumeProfile.IsSeasonOrTimeOfDay).
+- Detalhe do vendedor: ordem agora e ficha > ocasioes > notas olfativas > preco e estoque > favoritar.
+- Catalogo do vendedor sem titulo/subtitulo visiveis (h1 visually-hidden); botao flutuante de genero usa [data-gender-switch-anchor] no vendedor e .catalog-hero na loja.
+- Vendedor: .catalog-toolbar com margin-top 1rem (espaco minimo apos o header, ja que o titulo saiu).
+
+## Fila de apresentacao do vendedor (selecao por toque longo)
+- Somente no vendedor (/male, /female). Segurar card 1s ativa modo selecao (body.queue-selecting); toques alternam selecao via listener de click em capture; barra inferior com 'Adicionar a fila'.
+- Fila unica (masculino+feminino) em localStorage 'dayfragrancias-seller-queue'; botao flutuante 'Fila' com contador + gaveta editavel (segurar item 250ms ou pegar a alca para arrastar; remover; limpar com confirmacao).
+- 'Ver fila' abre o modal no 1o item em modo apresentacao (body.queue-viewing): swipe horizontal (segue o dedo, limiar 20% ou velocidade, resistencia nas pontas, animacao WAAPI), setas do teclado, tema do body segue o genero do item e volta ao fechar.
+- Navegador no topo esquerdo (pill 'Fila n/N' com anterior/proximo) expande lista para pular itens e 'Sair da fila'.
+- Seller/Catalog renderiza templates de TODOS os perfumes (CatalogViewModel.QueuePerfumes = GetAll, similares para todos) via partial Views/Seller/_SellerPerfumeDetail.cshtml (SellerPerfumeDetailViewModel). Markup em Views/Seller/_SellerQueue.cshtml; JS em wwwroot/js/seller-queue.js; estilos no fim de seller.css.
+- catalog.js expoe window.DayCatalog { panel, content, open(id, origin), show(id), close, isOpen }.
+
+
+## Ajustes fila + detalhe (notebook)
+- Navegador da fila: removidas as setas anterior/proximo; so o botao com miniatura, 'Fila n/N' e seta de dropdown (troca por swipe, teclado ou lista).
+- Detalhe do produto em 2 colunas (>=768px, loja e vendedor fora do tablet vertical): coluna da foto alinhada ao topo e galeria sticky (top 2.5rem), imagem max-height min(380px, 100vh - 14rem). Tablet vertical continua 1 coluna.
+
+
+- Fix: seller-queue.js had 2 truncated lines (const navExit / navExit.addEventListener) from the edit tool -> SyntaxError killed queue selection. Restored. Always verify edits in JS.
+- Detail modal notebook layout (min-width 992px landscape or >=1440px): .perfume-detail-info split into .perfume-detail-header (name, description, facts; beside photo) and .perfume-detail-body (occasions, notes, sizes/stock; full width). Info uses display:contents; photo column fixed 340px, image box 300px tall object-fit contain. md/mobile/tablet portrait unchanged.
+
+- Fix: _SellerQueue.cshtml nav toggle button and progress div were truncated by the edit tool (missing '>' and data-queue-nav-toggle / data-queue-nav-progress). Browser merged the broken tags so the hidden nav showed always and toggle was null. Restored markup; stopViewing hides nav first. Check: every querySelector data-* in seller-queue.js must exist in rendered /male HTML.
+
+- Queue viewer swipe: replaced sequential out/fade/in with carousel. go() clones panel as .is-queue-ghost (theme vars frozen inline, ids/names removed, inert), swaps content, then animates ghost out and panel in simultaneously (420ms, gap 24px). Drag can grab an in-flight slide (baseX = computed translate). Tablet portrait gallery img max-height 300->420px. Removed backdrop-filter of .seller-queue-nav for perf.
+- Detail image heights +20%: base 456px, md min(456px,100vh-12rem), notebook 360px, mobile 264px, seller tablet portrait 504px.
+- Commit 61bc216 on CatalogVersion (seller hub, queue viewer, detail redesign) pushed to new origin/CatalogVersion.
