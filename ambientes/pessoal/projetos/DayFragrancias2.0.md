@@ -33,4 +33,5 @@ verificado em: 2026-12-03
 | 2026-12-03 | Associacoes de fotos salvas pela RPC save_photo_links (uma transacao); resposta {message, warnings} | Atomicidade; desvio do original (mensagem unica). |
 | 2026-12-03 | API aceita .csv alem de .xlsx na previa; a tela continua aceitando so .xlsx | Desvio tecnico do port. |
 | 2026-12-03 | Campo de produto das fotos e um combobox proprio (input editavel + lista), nao datalist | Comportamento consistente entre navegadores. |
+| 2026-12-03 | Migration com grant explicito das tabelas para service_role (20261203170000_service_role_grants.sql) | Projeto novo sem exposicao automatica de tabelas deu 42501 permission denied nas functions. |
 | 2026-12-03 | Vitest grava dica de desempenho no stderr: no PowerShell 5 com 2>&1 o exit code parece 1; conferir $LASTEXITCODE | Licao aprendida. |
