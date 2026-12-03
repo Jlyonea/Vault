@@ -35,3 +35,4 @@ verificado em: 2026-12-03
 | 2026-12-03 | Campo de produto das fotos e um combobox proprio (input editavel + lista), nao datalist | Comportamento consistente entre navegadores. |
 | 2026-12-03 | Migration com grant explicito das tabelas para service_role (20261203170000_service_role_grants.sql) | Projeto novo sem exposicao automatica de tabelas deu 42501 permission denied nas functions. |
 | 2026-12-03 | Vitest grava dica de desempenho no stderr: no PowerShell 5 com 2>&1 o exit code parece 1; conferir $LASTEXITCODE | Licao aprendida. |
+| 2026-12-03 | Genero Unisex (planilha "Unissex"): aparece nos catalogos Masculino e Feminino com selo "Unissex"; na fila do vendedor mantem o tema da pagina; similares aceitam unissex com qualquer genero. Migration 20261203190000_unisex_gender.sql troca o check de genero (DROP CONSTRAINT autorizado pelo usuario) | Escolha do usuario. |
