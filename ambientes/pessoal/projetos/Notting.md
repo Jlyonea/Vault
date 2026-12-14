@@ -9,7 +9,7 @@ verificado em: 2026-12-14
 - Banco de dados: nenhum
 ## Arquitetura
 - Padrao: feature folders (`src/features/...` + `src/shared/docx`)
-- Estrutura de pastas: `src/features/document-library`, `src/features/document-viewer`, `src/features/insert-content`, `src/features/save-share`, `src/shared/docx`
+- Estrutura de pastas: `src/features/document-library`, `src/features/document-viewer`, `src/features/insert-content`, `src/features/save-share`, `src/features/search`, `src/features/versions`, `src/features/export-pdf`, `src/features/settings`, `src/shared/docx`, `src/shared/ui`
 - Navegacao: estado simples no `App.tsx` (sem lib de navegacao)
 - Visualizacao: WebView com docx-preview (offline, scripts embutidos)
 - Salvar: "Salvar" grava a copia interna; "Salvar como" exporta para pasta escolhida (SAF) e tambem grava a copia interna; "Compartilhar" so exporta
@@ -52,3 +52,13 @@ verificado em: 2026-12-14
 | 2026-12-14 | So uma copia de recuperacao por documento (a mais recente) | Escolha do usuario |
 | 2026-12-14 | Icones com emoji/Unicode, sem lib nova; cores: verde = positivo, amarelo = aviso, vermelho = negativo | Escolha do usuario |
 | 2026-12-14 | Data da ultima atualizacao na lista e no banner de status do editor | Pedido do usuario |
+| 2026-12-14 | Pacote de features: formatacao, ajuste de foto, editar/excluir bloco, busca, versoes, PDF, busca/favoritos na lista, design system, refazer, rascunho no ponto, miniatura, modo escuro, icone/splash, mensagens de carregamento | Escolha do usuario |
+| 2026-12-14 | Formatacao das anotacoes: so negrito, cor do texto e marca-texto | Escolha do usuario |
+| 2026-12-14 | Editar paragrafo mantem o estilo e a formatacao do primeiro trecho; excluir qualquer bloco, menos o paragrafo com quebra de secao (sectPr) | Escolha do usuario; preserva o layout |
+| 2026-12-14 | Historico de versoes: guarda as 10 ultimas a cada Salvar; restaurar tambem gera versao | Escolha do usuario |
+| 2026-12-14 | Miniatura real da primeira pagina via react-native-view-shot (fallback icone se a captura falhar) | Escolha do usuario |
+| 2026-12-14 | Modo escuro segue o sistema com troca manual (Sistema/Claro/Escuro); pagina do documento continua branca | Escolha do usuario |
+| 2026-12-14 | Foto: recorte nativo do picker + girar 90 graus + tamanho P/M/G (expo-image-manipulator, max 1600 px) | Escolha do usuario |
+| 2026-12-14 | PDF via expo-print a partir das paginas renderizadas no WebView | Sem lib nova alem do SDK |
+| 2026-12-14 | Icone: quadrado preto arredondado com bloco de notas branco; splash preta; gerados por script PowerShell (System.Drawing) | Escolha do usuario |
+| 2026-12-14 | Barra do editor: linha 1 nome + Desfazer/Refazer/Buscar/Documentos; linha 2 Salvar + menu "Mais" (Salvar como, Compartilhar, PDF, Versoes, Tema, Fechar) | Caber tudo sem lotar a barra |
