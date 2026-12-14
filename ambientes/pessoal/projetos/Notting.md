@@ -9,10 +9,11 @@ verificado em: 2026-12-14
 - Banco de dados: nenhum
 ## Arquitetura
 - Padrao: feature folders (`src/features/...` + `src/shared/docx`)
-- Estrutura de pastas: `src/features/document-viewer`, `src/features/insert-content`, `src/features/save-share`, `src/shared/docx`
+- Estrutura de pastas: `src/features/document-library`, `src/features/document-viewer`, `src/features/insert-content`, `src/features/save-share`, `src/shared/docx`
 - Navegacao: estado simples no `App.tsx` (sem lib de navegacao)
 - Visualizacao: WebView com docx-preview (offline, scripts embutidos)
-- Salvar: "Salvar como" em pasta escolhida (SAF) + botao Compartilhar
+- Salvar: "Salvar" grava a copia interna; "Salvar como" exporta para pasta escolhida (SAF) e tambem grava a copia interna; "Compartilhar" so exporta
+- Biblioteca: documentos enviados ficam em `<documents>/notting-library` (`<id>.docx` + `index.json`); lista na tela inicial (abrir/excluir) e modal "Documentos" no editor (abrir/enviar)
 - Desenvolvimento: Expo Go no celular via QR (sem Android SDK)
 - Edicao (MVP): insercao por ponto; o usuario toca em um paragrafo e insere texto/imagem antes ou depois; o restante do XML do .docx nao e alterado (preserva formatacao).
 ## Testes
@@ -36,3 +37,18 @@ verificado em: 2026-12-14
 | 2026-12-14 | Expo SDK 58 (RN 0.88.2, React 19.3), deps: jszip, @xmldom/xmldom, docx-preview, expo-document-picker, expo-file-system (API nova File/Directory), expo-image-picker, expo-sharing, react-native-webview | Versoes do bundledNativeModules do SDK 58 |
 | 2026-12-14 | Mapear toque -> bloco via bookmark `notting-block-<n>` numa copia de preview (docx-preview renderiza bookmark como span id) | Original nunca recebe os marcadores |
 | 2026-12-14 | Scripts do WebView (jszip + docx-preview) embutidos via `scripts/generate-webview-vendor.js` no postinstall (arquivo gerado no .gitignore) | Funciona offline |
+| 2026-12-14 | Biblioteca local: pasta interna do app + indice JSON (sem lib nova) | Escolha do usuario |
+| 2026-12-14 | Trocar documento: lista na tela inicial + modal "Documentos" no editor (RN Modal) | Escolha do usuario |
+| 2026-12-14 | Alteracoes nao salvas ao trocar/fechar: perguntar Salvar/Descartar/Cancelar; salvar grava so a copia interna | Escolha do usuario |
+| 2026-12-14 | Botao Salvar explicito, sem autosave; Salvar como tambem salva internamente (so se a exportacao concluir) | Escolha do usuario |
+| 2026-12-14 | Desfazer (Ctrl+Z) com ate 20 passos em memoria; zera ao trocar de documento | Escolha do usuario |
+| 2026-12-14 | Upload com nome repetido: perguntar Substituir/Manter os dois ("Nome (2).docx") | Escolha do usuario |
+| 2026-12-14 | Lista: excluir com confirmacao (so na tela inicial) | Escolha do usuario |
+| 2026-12-14 | Barra do editor: linha 1 nome + Desfazer + Documentos; linha 2 Salvar, Salvar como, Compartilhar, Fechar | Escolha do usuario (Desfazer na linha 1 para nao lotar a linha 2) |
+| 2026-12-14 | Feature desenvolvida na branch feature/initial-setup | Escolha do usuario |
+| 2026-12-14 | Copia de recuperacao automatica ao ir para segundo plano (AppState background), arquivo `<id>-recovery.docx` + campo `recovery` no index.json | Escolha do usuario; Android nao avisa quando vai encerrar o app |
+| 2026-12-14 | Copia agrupada sob o original na lista (bloco amarelo "Copia nao salva" + "Versao anterior" com data) | Escolha do usuario; evitar confusao entre copia e original |
+| 2026-12-14 | Salvar a copia substitui a versao anterior (confirma antes) e apaga a copia | Escolha do usuario |
+| 2026-12-14 | So uma copia de recuperacao por documento (a mais recente) | Escolha do usuario |
+| 2026-12-14 | Icones com emoji/Unicode, sem lib nova; cores: verde = positivo, amarelo = aviso, vermelho = negativo | Escolha do usuario |
+| 2026-12-14 | Data da ultima atualizacao na lista e no banner de status do editor | Pedido do usuario |
