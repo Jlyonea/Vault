@@ -72,3 +72,5 @@ verificado em: 2026-12-14
 | 2026-12-15 | Previa da edicao: o paragrafo novo copia o estilo do original sem as classes de marcacao (notting-draft-replaced deixava a previa riscada) | Bug relatado pelo usuario |
 | 2026-12-15 | Confirmacoes (excluir, alteracoes nao salvas, versoes, PDF, avisos de sucesso) usam dialogo estilizado (showDialog + DialogHost) em vez do Alert nativo; cabecalho com cor do status e nome do documento | Pedido do usuario; Alert era um quadrado branco |
 | 2026-12-15 | Botao de tema com 2 estados: mostra o tema de destino (☀️ no escuro, 🌙 no claro) e sempre troca para o oposto; "system" so como padrao inicial | Bug: ciclo system/claro/escuro precisava de 2 toques com o celular no modo escuro |
+| 2026-12-15 | Zoom minimo alterado de 20% para 40% | Pedido do usuario |
+| 2026-12-15 | Painel de inserir mais baixo: B, 🎨 Aa e 📎 Anexar na mesma linha; 📎 abre menu inferior com Camera/Galeria; cartao da imagem compacto (miniatura + P/M/G + girar/remover numa coluna) | Pedido do usuario; linha de estilo tinha espaco vazio e a linha Galeria/Camera ocupava altura |
