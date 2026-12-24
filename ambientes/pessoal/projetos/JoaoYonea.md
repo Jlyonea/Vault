@@ -1,0 +1,19 @@
+# Projeto: JoaoYonea
+verificado em: 2026-12-24
+## Resumo
+- Objetivo: portfolio pessoal (pagina unica) com servicos, projetos selecionados, experiencia e stack.
+- Repositorio: Jlyonea/JoaoYonea (pasta `source\repos\JoaoYonea`); conectado ao Lovable (nao reescrever historico publicado).
+## Stack
+- Linguagens/frameworks: React 19 + TypeScript, TanStack Start/Router, Vite, Tailwind CSS 4, componentes shadcn/ui (Radix), Embla carousel.
+- Banco de dados: nenhum.
+## Arquitetura
+- Padrao: pagina unica em `src/routes/index.tsx`; conteudo em `src/lib/portfolio.ts`; animacoes em `src/components/portfolio-motion.tsx`; estilos em `src/styles.css`.
+- Estrutura de pastas: `src/routes`, `src/components` (`ui/` = design system), `src/lib`, `src/assets`, `src/test`.
+## Testes
+- Framework: Vitest + Testing Library (jsdom).
+- Convencao de nomes: `describe` por area + `it` descrevendo o comportamento em frase.
+## Decisoes
+| Data | Decisao | Motivo |
+|---|---|---|
+| 2026-12-24 | Nota do projeto criada a partir do repositorio e do `AGENTS.md` do projeto | Pedido do usuario |
+| 2026-12-24 | Animacoes sem biblioteca nova: CSS (transform/opacity) + IntersectionObserver (`data-reveal` / `is-revealed`) via `PageMotion` em `portfolio-motion.tsx`; parallax com CSS scroll-driven animations (`animation-timeline`, so onde houver suporte); sempre respeitando `prefers-reduced-motion` | Usuario pediu movimento suave e sem travar; agente escolheu com o aval do usuario |
