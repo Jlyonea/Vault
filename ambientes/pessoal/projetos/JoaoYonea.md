@@ -17,3 +17,4 @@ verificado em: 2026-12-24
 |---|---|---|
 | 2026-12-24 | Nota do projeto criada a partir do repositorio e do `AGENTS.md` do projeto | Pedido do usuario |
 | 2026-12-24 | Animacoes sem biblioteca nova: CSS (transform/opacity) + IntersectionObserver (`data-reveal` / `is-revealed`) via `PageMotion` em `portfolio-motion.tsx`; parallax com CSS scroll-driven animations (`animation-timeline`, so onde houver suporte); sempre respeitando `prefers-reduced-motion` | Usuario pediu movimento suave e sem travar; agente escolheu com o aval do usuario |
+| 2026-12-24 | Fundo do hero em `src/components/hero-backdrop.tsx`: brilhos radiais, grade e logos das ferramentas (SVGs do Simple Icons, licenca CC0, copiados em `src/assets/tools/`) desenhados como mascara CSS; nenhuma dependencia nova | Usuario pediu o hero menos vazio, com iluminacao e icones das ferramentas |
